@@ -1,0 +1,28 @@
+[package]
+name = "device-fingerprint"
+version = "0.1.0"
+edition = "2024"
+authors = ["MelvinIris"]
+description = "Collect hardware information to generate a unique device fingerprint; Windows systems only."
+repository = "https://github.com/MelvinIris/device-fingerprint"
+license = "MIT"
+readme = "README.md"
+keywords = ["device-fingerprint", "machine-fingerprint", "hardware-fingerprint", "device-id", "windows"]
+categories = ["os::windows-apis", "authentication"]
+rust-version = "1.86"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+
+[dependencies]
+sha2 = "0.10.9"
+windows-sys = { version = "0.61.2", features = [
+    "Win32_System_Registry",
+    "Win32_System_SystemInformation",
+    "Win32_Foundation",
+] }
+
+[package.metadata.docs.rs]
+default-target = "x86_64-pc-windows-msvc"
