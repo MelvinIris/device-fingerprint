@@ -40,7 +40,8 @@ pub mod collectors {
     use std::process::Command;
     use windows_sys::Win32::Foundation::ERROR_SUCCESS;
     use windows_sys::Win32::System::Registry::{
-        HKEY_LOCAL_MACHINE, KEY_READ, REG_SZ, RegCloseKey, RegOpenKeyExW, RegQueryValueExW,
+        HKEY_LOCAL_MACHINE, KEY_READ, KEY_WOW64_64KEY, REG_SZ, RegCloseKey, RegOpenKeyExW,
+        RegQueryValueExW,
     };
 
     /// Get Machine GUID
@@ -105,7 +106,13 @@ pub mod collectors {
 
         unsafe {
             let mut hkey = std::ptr::null_mut();
-            let result = RegOpenKeyExW(HKEY_LOCAL_MACHINE, SUBKEY.as_ptr(), 0, KEY_READ, &mut hkey);
+            let result = RegOpenKeyExW(
+                HKEY_LOCAL_MACHINE,
+                SUBKEY.as_ptr(),
+                0,
+                KEY_READ | KEY_WOW64_64KEY,
+                &mut hkey,
+            );
 
             if result != ERROR_SUCCESS {
                 return None;
@@ -174,10 +181,13 @@ pub mod collectors {
     /// }
     /// ```
     pub fn cpu_id() -> Option<String> {
+        #[cfg(target_arch = "x86")]
+        use std::arch::x86::__cpuid;
+        #[cfg(target_arch = "x86_64")]
+        use std::arch::x86_64::__cpuid;
+
         #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
         {
-            use std::arch::x86_64::__cpuid;
-
             unsafe {
                 // CPUID EAX=0: Get vendor ID
                 let cpuid0 = __cpuid(0);

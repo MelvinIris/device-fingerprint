@@ -19,7 +19,7 @@ Add the dependency to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-device-fingerprint = "0.1"
+device-fingerprint = "0.1.1"
 ```
 
 ## Quick Start

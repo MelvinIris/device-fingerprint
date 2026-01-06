@@ -1,6 +1,6 @@
 [package]
 name = "device-fingerprint"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 authors = ["MelvinIris"]
 description = "Collect hardware information to generate a unique device fingerprint; Windows systems only."
